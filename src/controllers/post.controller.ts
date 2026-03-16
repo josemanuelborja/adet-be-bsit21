@@ -20,11 +20,11 @@ export async function getPostById(context: Context) {
         const [rows] = await pool.query<PostModel[]>("SELECT * FROM posts WHERE post_id = ?", [id]);
         const data = rows[0];
 
-        if (!data) {
-            return context.json({ message: "Post not found" }, 404);
+        if (data) {
+            return context.json(data, 200);
         }
 
-        return context.json(data, 200);
+        return context.json(null, 200);
     } catch (error) {
         console.log(error);
         return context.json({ message: "Internal Server Error" }, 500);
